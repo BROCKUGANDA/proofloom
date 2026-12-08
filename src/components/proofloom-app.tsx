@@ -256,15 +256,29 @@ export function ProofloomApp() {
                 <>
                   {route.view === 'landing' && <LandingView {...viewProps} />}
                   {route.view === 'auth' && <AuthView {...viewProps} />}
-                  {route.view === 'project' && <ProjectView {...viewProps} />}
-                  {route.view === 'release' && <ReleaseView {...viewProps} />}
+                  {route.view === 'project' && <ProjectView {...(viewProps as any)} />}
+                  {route.view === 'release' && <ReleaseView {...(viewProps as any)} />}
                   {route.view === 'agents' && <AgentsView {...viewProps} />}
                   {route.view === 'verify' && <VerifyPortalView {...viewProps} />}
-                  {route.view === 'explore' && <ExplorerView {...viewProps} />}
-                  {route.view === 'atlas' && <AtlasView {...viewProps} />}
+                  {route.view === 'explore' && <ExplorerView {...(viewProps as any)} />}
+                  {route.view === 'atlas' && <AtlasView {...(viewProps as any)} />}
                   {route.view === 'status' && <StatusView {...viewProps} />}
-                  {route.view === 'docs' && <DocsView {...viewProps} />}
-                  {(route.view === 'workspace' || route.view === 'analytics' || route.view === 'audit' || route.view === 'settings' || route.view === 'billing') && !authed && <AuthView {...viewProps} />}
+                  {route.view === 'docs' && <DocsView {...(viewProps as any)} />}
+                  {(route.view === 'workspace' || route.view === 'analytics' || route.view === 'audit' || route.view === 'settings' || route.view === 'billing') && !authed && <AuthView {...(viewProps as any)} />}
+                  {(route.view === 'workspace' || route.view === 'analytics' || route.view === 'audit' || route.view === 'settings' || route.view === 'billing') && authed && !activeOrg && (
+                    <div className="min-h-[60vh] flex items-center justify-center p-6">
+                      <div className="max-w-md text-center space-y-3">
+                        <h2 className="text-lg font-semibold">No organization yet</h2>
+                        <p className="text-sm text-muted-foreground">
+                          Workspace, analytics, audit and billing views need an organization. Create or join one from Settings, or explore the public record without an account.
+                        </p>
+                        <div className="flex items-center justify-center gap-2 pt-1">
+                          <button onClick={() => go({ view: 'settings' })} className="px-3 py-1.5 text-sm rounded-md border bg-background hover:bg-accent">Open settings</button>
+                          <button onClick={() => go({ view: 'explore' })} className="px-3 py-1.5 text-sm rounded-md border bg-background hover:bg-accent">Public explorer</button>
+                        </div>
+                      </div>
+                    </div>
+                  )}
                 </>
               )}
             </>
@@ -375,11 +389,13 @@ function Header({ route, go, session, authed, theme, toggleTheme, activeOrg, org
             </DropdownMenuContent>
           </DropdownMenu>
         ) : (
-          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0">
-            <Button variant="ghost" size="sm" onClick={() => go({ view: 'auth' })} className="btn-press px-2 sm:px-3">
+          <div className="flex items-center gap-1.5 sm:gap-2 min-w-0 shrink">
+            <Button variant="ghost" size="sm" onClick={() => go({ view: 'auth' })} className="btn-press px-2 sm:px-3 max-[359px]:hidden">
               <LogIn size={14} className="sm:mr-1" /><span className="hidden sm:inline">Sign in</span>
             </Button>
-            <Button size="sm" onClick={() => go({ view: 'auth' })} className="btn-press px-2.5 sm:px-3 whitespace-nowrap">Get started</Button>
+            <Button size="sm" onClick={() => go({ view: 'auth' })} className="btn-press px-2.5 sm:px-3 whitespace-nowrap min-w-0">
+              <span className="max-[359px]:hidden">Get started</span><span className="hidden max-[359px]:inline">Start</span>
+            </Button>
           </div>
         )}
       </div>
